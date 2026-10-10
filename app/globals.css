@@ -1,0 +1,280 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --secondary: #737373;
+  --muted: #a3a3a3;
+  --border: #e5e5e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* Main layout */
+
+.container {
+  width: min(100% - 40px, 620px);
+  margin: 0 auto;
+  padding-top: 125px;
+  padding-bottom: 50px;
+}
+
+/* Introduction */
+
+.intro h1 {
+  margin: 0 0 13px;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -1.1px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 560px;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  margin-top: 21px;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  transition: color 0.15s ease;
+}
+
+.social-links a:hover,
+.project-links a:hover {
+  color: #000;
+}
+
+/* Tabs */
+
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 32px;
+  margin-top: 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  position: relative;
+  padding: 0 0 14px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--foreground);
+}
+
+.tab.active {
+  color: var(--foreground);
+}
+
+.tab.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--foreground);
+}
+
+/* Projects and experience */
+
+.section-content {
+  padding-top: 34px;
+}
+
+.project,
+.experience-item {
+  margin-bottom: 34px;
+}
+
+.project-heading,
+.experience-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project h2,
+.experience-item h2,
+.tool-group h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+}
+
+.project-links {
+  display: flex;
+  gap: 13px;
+}
+
+.project-links a {
+  display: flex;
+  color: var(--secondary);
+  transition: color 0.15s ease;
+}
+
+.description {
+  margin: 9px 0 0;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.technologies {
+  margin: 11px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.date {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.role {
+  margin: 6px 0 0;
+  color: #555;
+  font-size: 13px;
+}
+
+/* Tools */
+
+.tools-content {
+  padding-top: 34px;
+}
+
+.tool-group {
+  margin-bottom: 38px;
+}
+
+.tool-group h2 {
+  margin-bottom: 23px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 15px;
+  row-gap: 27px;
+}
+
+.tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.tool-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 33px;
+  color: #333;
+}
+
+.tool-icon span {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.tool-name {
+  color: var(--secondary);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 90px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .container {
+    width: min(100% - 36px, 620px);
+    padding-top: 75px;
+  }
+
+  .intro h1 {
+    font-size: 28px;
+  }
+
+  .tabs {
+    margin-top: 47px;
+    gap: 27px;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .experience-heading {
+    align-items: flex-start;
+  }
+
+  .date {
+    font-size: 11px;
+    text-align: right;
+  }
+}
+
+@media (max-width: 360px) {
+  .tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
