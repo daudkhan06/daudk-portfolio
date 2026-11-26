@@ -20,6 +20,7 @@ import {
   SiPostgresql,
   SiNextdotjs,
   SiReact,
+  SiMongodb
 } from "react-icons/si";
 
 import { VscVscode } from "react-icons/vsc";
@@ -100,6 +101,7 @@ const toolGroups = [
       { name: "JavaScript", icon: SiJavascript },
       { name: "TypeScript", icon: SiTypescript },
       { name: "SQL", icon: null },
+      { name: "MongoDB", icon: SiMongodb },
       { name: "HTML", icon: SiHtml5 },
       { name: "CSS", icon: SiCss },
     ],
