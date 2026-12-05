@@ -21,7 +21,8 @@ import {
   SiNextdotjs,
   SiReact,
   SiMongodb,
-  SiFigma
+  SiFigma,
+  SiVercel,
 } from "react-icons/si";
 
 import { VscVscode } from "react-icons/vsc";
@@ -125,6 +126,7 @@ const toolGroups = [
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "VS Code", icon: VscVscode },
       { name: "Figma", icon: SiFigma },
+      { name: "Vercel", icon: SiVercel },
     ],
   },
 ];
