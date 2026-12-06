@@ -124,7 +124,7 @@ const toolGroups = [
     items: [
       { name: "React", icon: SiReact },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Next.js", icon: SiNodedotjs },
+      { name: "Node.js", icon: SiNodedotjs },
       { name: "Tailwind CSS", icon: SiTailwindcss },
     ],
   },
@@ -135,7 +135,7 @@ const toolGroups = [
       { name: "GitHub", icon: FaGithub },
       { name: "Linux", icon: SiLinux },
       { name: "Docker", icon: SiDocker },
-      { name: "Next.js", icon: SiGnubash },
+      { name: "Bash", icon: SiGnubash },
       { name: "PostgreSQL", icon: SiPostgresql },
       { name: "VS Code", icon: VscVscode },
       { name: "Figma", icon: SiFigma },
