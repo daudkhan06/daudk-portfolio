@@ -1,7 +1,7 @@
-
 "use client";
 
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { Mail, ExternalLink } from "lucide-react";
 
 import { FaGithub, FaLinkedin, FaJava } from "react-icons/fa";
@@ -18,7 +18,7 @@ import {
   SiGit,
   SiDocker,
   SiLinux,
-  SiGnubash, 
+  SiGnubash,
   SiNodedotjs,
   SiPostgresql,
   SiRedis,
@@ -32,6 +32,9 @@ import {
 import { VscVscode } from "react-icons/vsc";
 
 type Tab = "Projects" | "Experience" | "Tools";
+
+// Passes an item's position to the CSS so items animate one after another
+const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 // --------------------------------------------------
 // Projects
@@ -153,8 +156,8 @@ const toolGroups = [
 function Projects() {
   return (
     <div className="section-content">
-      {projects.map((project) => (
-        <article className="project" key={project.name}>
+      {projects.map((project, i) => (
+        <article className="project" key={project.name} style={stagger(i)}>
           <div className="project-heading">
             <h2>{project.name}</h2>
 
@@ -185,9 +188,7 @@ function Projects() {
 
           <p className="description">{project.description}</p>
 
-          <p className="technologies">
-            {project.technologies.join(" / ")}
-          </p>
+          <p className="technologies">{project.technologies.join(" / ")}</p>
         </article>
       ))}
     </div>
@@ -201,8 +202,8 @@ function Projects() {
 function Experience() {
   return (
     <div className="section-content">
-      {experience.map((job) => (
-        <article className="experience-item" key={job.company}>
+      {experience.map((job, i) => (
+        <article className="experience-item" key={job.company} style={stagger(i)}>
           <div className="experience-heading">
             <h2>{job.company}</h2>
             <span className="date">{job.date}</span>
@@ -223,8 +224,8 @@ function Experience() {
 function Tools() {
   return (
     <div className="tools-content">
-      {toolGroups.map((group) => (
-        <section className="tool-group" key={group.title}>
+      {toolGroups.map((group, i) => (
+        <section className="tool-group" key={group.title} style={stagger(i)}>
           <h2>{group.title}</h2>
 
           <div className="tools-grid">
@@ -234,16 +235,10 @@ function Tools() {
               return (
                 <div className="tool-item" key={item.name}>
                   <div className="tool-icon">
-                    {Icon ? (
-                      <Icon size={29} />
-                    ) : (
-                      <span>{item.name}</span>
-                    )}
+                    {Icon ? <Icon size={29} /> : <span>{item.name}</span>}
                   </div>
 
-                  <span className="tool-name">
-                    {item.name}
-                  </span>
+                  <span className="tool-name">{item.name}</span>
                 </div>
               );
             })}
@@ -296,28 +291,30 @@ export default function Home() {
             <FaLinkedin size={20} />
           </a>
 
-          <a
-            href="mailto:daud.khan.careers@gmail.com"
-            aria-label="Email"
-          >
+          <a href="mailto:daud.khan.careers@gmail.com" aria-label="Email">
             <Mail size={20} />
           </a>
         </div>
+
+        {/* CV request */}
+
+        <p className="cv-note">
+          Want my CV?{" "}
+          <a href="mailto:daud.khan.careers@gmail.com?subject=CV%20request">
+            Email me
+          </a>{" "}
+          and I&apos;ll send it over.
+        </p>
       </header>
 
       {/* Navigation tabs */}
 
-      <nav
-        className="tabs"
-        aria-label="Portfolio sections"
-      >
+      <nav className="tabs" aria-label="Portfolio sections">
         {tabs.map((tab) => (
           <button
             key={tab}
             type="button"
-            className={`tab ${
-              activeTab === tab ? "active" : ""
-            }`}
+            className={`tab ${activeTab === tab ? "active" : ""}`}
             onClick={() => setActiveTab(tab)}
             aria-pressed={activeTab === tab}
           >
@@ -326,19 +323,17 @@ export default function Home() {
         ))}
       </nav>
 
-      {/* Active section */}
+      {/* Active section: the key makes the animation replay on every tab switch */}
 
-      {activeTab === "Projects" && <Projects />}
-
-      {activeTab === "Experience" && <Experience />}
-
-      {activeTab === "Tools" && <Tools />}
+      <div key={activeTab} className="tab-panel">
+        {activeTab === "Projects" && <Projects />}
+        {activeTab === "Experience" && <Experience />}
+        {activeTab === "Tools" && <Tools />}
+      </div>
 
       {/* Footer */}
 
-      <footer className="footer">
-        © 2026 Daud Khan
-      </footer>
+      <footer className="footer">© 2026 Daud Khan</footer>
     </main>
   );
 }
