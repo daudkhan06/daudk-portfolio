@@ -35,19 +35,35 @@ type Tab = "Projects" | "Experience" | "Tools";
 
 const projects = [
   {
-    name: "Ledger API",
-    description:
-      "A backend project written in Go, using the standard HTTP library. Currently includes a basic server and health-check endpoint.",
-    technologies: ["Go", "HTTP"],
-    github: "https://github.com/daudkhan06/ledger-api",
-    website: "",
-  },
-  {
     name: "Audora",
     description:
       "A collaborative music review web application. Worked on frontend interfaces and integrating them with the application's API.",
     technologies: ["TypeScript", "SolidStart", "Tailwind CSS"],
     github: "",
+    website: "",
+  },
+  {
+    name: "RoundTable",
+    description:
+      "A multi-agent AI teaching simulator built in a five-person team at GreatUniHack 2026, winning 3rd place in the Reply AI on Campus Challenge. Teaching assistants practise explaining topics to AI students with distinct personalities. I integrated ElevenLabs text-to-speech so each AI student responds in its own voice.",
+    technologies: ["TypeScript", "Next.js", "React", "WebSockets", "Claude API", "ElevenLabs"],
+    github: "https://github.com/daudkhan06/RoundTable",
+    website: "",
+  },
+  {
+    name: "ChaseBot",
+    description:
+      "An AI accounts-receivable agent built for the PayPal AI Hackathon 2026. It turns a plain-English job description or timesheet screenshot into a PayPal invoice, then chases late payments with one guarded, human-approved action at a time.",
+    technologies: ["JavaScript", "Node.js", "Express", "Claude API", "PayPal API"],
+    github: "https://github.com/daudkhan06/ChaseBot",
+    website: "https://chasebot-xguj.onrender.com/",
+  },
+  {
+    name: "Trading 212 Portfolio Tracker",
+    description:
+      "A read-only command-line tool that pulls holdings and transaction history from the Trading 212 API and calculates deposits, withdrawals and net contributions with exact decimal arithmetic.",
+    technologies: ["Python", "REST APIs"],
+    github: "https://github.com/daudkhan06/trading212-script",
     website: "",
   },
   {
@@ -78,13 +94,6 @@ const experience = [
     date: "Aug 2025 – Present",
     description:
       "Supporting students with mathematics and English, explaining concepts clearly and helping them develop independent problem-solving skills.",
-  },
-  {
-    company: "Bolton School",
-    role: "Library Volunteer",
-    date: "Sep 2022 – Sep 2023",
-    description:
-      "Assisted with library organisation and supported students and staff.",
   },
 ];
 
