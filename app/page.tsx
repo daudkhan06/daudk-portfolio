@@ -270,7 +270,7 @@ export default function Home() {
 
         <p className="subtitle">
           Computer Science Student @ University of Manchester.
-          Interested in software engineering, systems and building things.
+          Exploring software engineering and cloud infrastructure, with a growing interest in image processing, rendering and computer vision.
         </p>
 
         {/* Social links */}
