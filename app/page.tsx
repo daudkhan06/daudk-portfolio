@@ -269,6 +269,14 @@ export default function Home() {
           Computer Science Student @ University of Manchester.
           Exploring software engineering and cloud infrastructure, with a growing interest in image processing, rendering and computer vision.
         </p>
+        {/* CV request */}
+        <p className="cv-note">
+          Want my CV?{" "}
+          <a href="mailto:daud.khan.careers@gmail.com?subject=CV%20request">
+            Email me
+          </a>{" "}
+          and I&apos;ll send it over.
+        </p>
 
         {/* Social links */}
 
@@ -295,16 +303,6 @@ export default function Home() {
             <Mail size={20} />
           </a>
         </div>
-
-        {/* CV request */}
-
-        <p className="cv-note">
-          Want my CV?{" "}
-          <a href="mailto:daud.khan.careers@gmail.com?subject=CV%20request">
-            Email me
-          </a>{" "}
-          and I&apos;ll send it over.
-        </p>
       </header>
 
       {/* Navigation tabs */}
