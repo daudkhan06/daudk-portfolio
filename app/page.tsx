@@ -75,14 +75,6 @@ const projects = [
     github: "https://github.com/daudkhan06/trading212-script",
     website: "",
   },
-  {
-    name: "Foundation Year Web Project",
-    description:
-      "A responsive web application developed as part of a team, using HTML, CSS and JavaScript.",
-    technologies: ["HTML", "CSS", "JavaScript"],
-    github: "",
-    website: "",
-  },
 ];
 
 // --------------------------------------------------
