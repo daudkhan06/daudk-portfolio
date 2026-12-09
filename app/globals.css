@@ -1,42 +1,48 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
 @import "tailwindcss";
- 
+
+/* Colour palette */
+
 :root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --secondary: #737373;
-  --muted: #a3a3a3;
-  --border: #e5e5e5;
+  --background: #f7f6f2;
+  --foreground: #20201e;
+  --secondary: #62625d;
+  --muted: #706f68;
+  --border: #dcddd5;
+  --accent: #42634c;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
- 
+
+/* Global styles */
+
 * {
   box-sizing: border-box;
 }
- 
+
 html {
   scroll-behavior: smooth;
 }
- 
+
 body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Geist, Arial, Helvetica, sans-serif;
+  font-family: "Geist", Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
- 
+
 a {
   color: inherit;
   text-decoration: none;
 }
- 
+
 button {
   font: inherit;
 }
- 
+
 /* Animations */
- 
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -47,30 +53,31 @@ button {
     transform: translateY(0);
   }
 }
- 
-/* Items in the open tab slide up one after another */
+
+/* Staggered tab animations */
+
 .tab-panel .project,
 .tab-panel .experience-item,
 .tab-panel .tool-group {
   animation: fade-up 0.45s var(--ease-out) both;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
- 
+
 /* Main layout */
- 
+
 .container {
   width: min(100% - 40px, 620px);
   margin: 0 auto;
   padding-top: 125px;
   padding-bottom: 50px;
 }
- 
+
 /* Introduction */
- 
+
 .intro {
   animation: fade-up 0.6s var(--ease-out) both;
 }
- 
+
 .intro h1 {
   margin: 0 0 13px;
   font-size: 31px;
@@ -78,7 +85,7 @@ button {
   letter-spacing: -1.1px;
   line-height: 1.2;
 }
- 
+
 .subtitle {
   margin: 0;
   max-width: 560px;
@@ -86,51 +93,51 @@ button {
   font-size: 14px;
   line-height: 1.85;
 }
- 
+
+/* Social links */
+
 .social-links {
   display: flex;
   align-items: center;
   gap: 19px;
   margin-top: 21px;
 }
- 
+
 .social-links a {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #555;
+  color: var(--secondary);
   transition: color 0.15s ease, transform 0.2s var(--ease-out);
 }
- 
+
 .social-links a:hover {
+  color: var(--accent);
   transform: translateY(-2px);
 }
- 
-.social-links a:hover,
-.project-links a:hover {
-  color: #000;
-}
- 
+
+/* CV link */
+
 .cv-note {
   margin: 16px 0 0;
   color: var(--secondary);
   font-size: 13px;
 }
- 
+
 .cv-note a {
-  color: var(--foreground);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: var(--border);
   transition: text-decoration-color 0.15s ease;
 }
- 
+
 .cv-note a:hover {
-  text-decoration-color: var(--foreground);
+  text-decoration-color: var(--accent);
 }
- 
+
 /* Tabs */
- 
+
 .tabs {
   display: flex;
   align-items: stretch;
@@ -138,7 +145,7 @@ button {
   margin-top: 60px;
   border-bottom: 1px solid var(--border);
 }
- 
+
 .tab {
   position: relative;
   padding: 0 0 14px;
@@ -150,16 +157,17 @@ button {
   cursor: pointer;
   transition: color 0.15s ease;
 }
- 
+
 .tab:hover {
   color: var(--foreground);
 }
- 
+
 .tab.active {
-  color: var(--foreground);
+  color: var(--accent);
 }
- 
-/* Underline grows out from the centre when a tab becomes active */
+
+/* Animated tab underline */
+
 .tab::after {
   content: "";
   position: absolute;
@@ -167,26 +175,26 @@ button {
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--foreground);
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 0.3s var(--ease-out);
 }
- 
+
 .tab.active::after {
   transform: scaleX(1);
 }
- 
+
 /* Projects and experience */
- 
+
 .section-content {
   padding-top: 34px;
 }
- 
+
 .project,
 .experience-item {
   margin-bottom: 34px;
 }
- 
+
 .project-heading,
 .experience-heading {
   display: flex;
@@ -194,7 +202,7 @@ button {
   justify-content: space-between;
   gap: 12px;
 }
- 
+
 .project h2,
 .experience-item h2,
 .tool-group h2 {
@@ -203,64 +211,68 @@ button {
   font-weight: 600;
   letter-spacing: -0.15px;
 }
- 
+
 .project-links {
   display: flex;
   gap: 13px;
 }
- 
+
 .project-links a {
   display: flex;
   color: var(--secondary);
   transition: color 0.15s ease;
 }
- 
+
+.project-links a:hover {
+  color: var(--accent);
+}
+
 .description {
   margin: 9px 0 0;
   color: var(--secondary);
   font-size: 13px;
   line-height: 1.85;
 }
- 
+
 .technologies {
   margin: 11px 0 0;
   color: var(--muted);
   font-size: 12px;
 }
- 
+
 .date {
   flex-shrink: 0;
   color: var(--muted);
   font-size: 12px;
 }
- 
+
 .role {
   margin: 6px 0 0;
-  color: #555;
+  color: var(--secondary);
   font-size: 13px;
 }
- 
+
 /* Tools */
- 
+
 .tools-content {
   padding-top: 34px;
 }
- 
+
 .tool-group {
   margin-bottom: 38px;
 }
- 
+
 .tool-group h2 {
   margin-bottom: 23px;
 }
- 
+
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: 15px;
   row-gap: 27px;
 }
- 
+
 .tool-item {
   display: flex;
   flex-direction: column;
@@ -269,83 +281,83 @@ button {
   min-width: 0;
   transition: transform 0.2s var(--ease-out);
 }
- 
+
 .tool-item:hover {
   transform: translateY(-3px);
 }
- 
+
 .tool-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 33px;
-  color: #333;
+  color: var(--secondary);
   transition: color 0.15s ease;
 }
- 
+
 .tool-item:hover .tool-icon {
-  color: #000;
+  color: var(--accent);
 }
- 
+
 .tool-icon span {
   font-size: 19px;
   font-weight: 700;
 }
- 
+
 .tool-name {
   color: var(--secondary);
   font-size: 11px;
   text-align: center;
 }
- 
+
 /* Footer */
- 
+
 .footer {
   margin-top: 90px;
   color: var(--muted);
   font-size: 11px;
   text-align: center;
 }
- 
+
 /* Mobile */
- 
+
 @media (max-width: 600px) {
   .container {
     width: min(100% - 36px, 620px);
     padding-top: 75px;
   }
- 
+
   .intro h1 {
     font-size: 28px;
   }
- 
+
   .tabs {
     margin-top: 47px;
     gap: 27px;
   }
- 
+
   .tools-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
- 
+
   .experience-heading {
     align-items: flex-start;
   }
- 
+
   .date {
     font-size: 11px;
     text-align: right;
   }
 }
- 
+
 @media (max-width: 360px) {
   .tools-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
- 
-/* Turn animations off for people who have reduced motion enabled */
- 
+
+/* Accessibility: reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -353,9 +365,8 @@ button {
     animation: none !important;
     transition: none !important;
   }
- 
+
   html {
     scroll-behavior: auto;
   }
 }
- 
