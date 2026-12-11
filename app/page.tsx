@@ -268,7 +268,7 @@ export default function Home() {
         {/* CV request */}
         <p className="cv-note">
           Want my CV?{" "}
-          <a href="mailto:daud.khan.careers@gmail.com?subject=CV%20request">
+          <a href="mailto:hello@daudk.me?subject=CV%20request">
             Email me
           </a>{" "}
           and I&apos;ll send it over.
