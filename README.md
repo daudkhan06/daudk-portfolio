@@ -71,4 +71,4 @@ Hosted on Vercel with a custom domain.
 
 - [GitHub](https://github.com/daudkhan06)
 - [LinkedIn](https://www.linkedin.com/in/daud-khan-cs/)
-- [Email](mailto:daud.khan.careers@gmail.com)
+- [Email](mailto:hello@daudk.me)
