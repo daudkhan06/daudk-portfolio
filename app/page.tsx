@@ -295,7 +295,7 @@ export default function Home() {
             <FaLinkedin size={20} />
           </a>
 
-          <a href="mailto:daud.khan.careers@gmail.com" aria-label="Email">
+          <a href="mailto:hello@daudk.me" aria-label="Email">
             <Mail size={20} />
           </a>
         </div>
